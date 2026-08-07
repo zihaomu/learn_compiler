@@ -1,0 +1,14 @@
+; pseudo assembly for @vector_add
+%pid = S_GET_PROGRAM_ID axis=0
+%c8 = CONST 8
+%base = MUL %pid, %c8
+%r = V_ARANGE 0, 8
+%offs = ADD %base, %r
+%mask = V_CMP_LT %offs, %n
+%xp = PTR_ADD %x, %offs
+%yp = PTR_ADD %y, %offs
+%op = PTR_ADD %out, %offs
+%xv = V_LOAD %xp, %mask
+%yv = V_LOAD %yp, %mask
+%sum = ADD %xv, %yv
+V_STORE %op, %sum, %mask

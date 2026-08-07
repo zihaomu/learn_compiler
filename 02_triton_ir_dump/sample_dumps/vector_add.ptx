@@ -1,0 +1,12 @@
+.visible .entry add_kernel(
+  .param .u64 x,
+  .param .u64 y,
+  .param .u64 out,
+  .param .u32 n
+) {
+  ld.global.f32 %f1, [%rd1];
+  ld.global.f32 %f2, [%rd2];
+  add.f32 %f3, %f1, %f2;
+  st.global.f32 [%rd3], %f3;
+  ret;
+}

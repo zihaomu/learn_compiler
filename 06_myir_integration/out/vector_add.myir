@@ -1,0 +1,15 @@
+myir.module @vector_add {
+  %pid = myir.program_id() {axis=0} : i32
+  %c8 = myir.const() {value=8} : i32
+  %base = myir.mul(%pid, %c8) : i32
+  %r = myir.arange() {end=8, start=0} : tensor<8xi32>
+  %offs = myir.add(%base, %r) : tensor<8xi32>
+  %mask = myir.cmp_lt(%offs, %n) : tensor<8xi1>
+  %xp = myir.ptr_add(%x, %offs) : tensor<8x!tt.ptr<f32>>
+  %yp = myir.ptr_add(%y, %offs) : tensor<8x!tt.ptr<f32>>
+  %op = myir.ptr_add(%out, %offs) : tensor<8x!tt.ptr<f32>>
+  %xv = myir.load(%xp, %mask) : tensor<8xf32>
+  %yv = myir.load(%yp, %mask) : tensor<8xf32>
+  %sum = myir.add(%xv, %yv) : tensor<8xf32>
+  myir.store(%op, %sum, %mask) : tensor<8xf32>
+}

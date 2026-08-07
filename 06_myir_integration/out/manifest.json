@@ -1,0 +1,21 @@
+{
+  "input": "/dc2/zihaomu/workspace/flagos_workspace/learn_compiler/06_myir_integration/examples/vector_add.ttir.mlir",
+  "myir": "/dc2/zihaomu/workspace/flagos_workspace/learn_compiler/06_myir_integration/out/vector_add.myir",
+  "pseudoasm": "/dc2/zihaomu/workspace/flagos_workspace/learn_compiler/06_myir_integration/out/vector_add.pseudoasm",
+  "op_count": 13,
+  "ops": [
+    "program_id",
+    "const",
+    "mul",
+    "arange",
+    "add",
+    "cmp_lt",
+    "ptr_add",
+    "ptr_add",
+    "ptr_add",
+    "load",
+    "load",
+    "add",
+    "store"
+  ]
+}
